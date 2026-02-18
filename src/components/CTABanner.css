@@ -1,0 +1,168 @@
+/* CTA Section - White Background */
+.cta-wrapper {
+  padding: 40px 0;
+  background-color: #ffffff;
+  direction: ltr;
+}
+
+.cta-glass-pill {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50px;
+  padding: 80px 250px;
+  max-width: 2000px;
+  margin: 0 auto;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.08), 0 20px 60px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.cta-glass-pill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(1, 7, 39, 0.45);
+  z-index: 0;
+  border-radius: 50px;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.cta-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.3;
+  max-width: 800px;
+}
+
+.cta-subheading {
+  font-size: 18px;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.95;
+  max-width: 700px;
+}
+
+.cta-button {
+  background-color: #ffffff;
+  color: #010727;
+  border: 1px solid rgba(1, 7, 39, 0.2);
+  padding: 16px 48px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 44px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  margin-top: 8px;
+}
+
+.cta-button:hover {
+  background-color: #ffffff;
+  color: #010727;
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.6), 0 8px 24px rgba(255, 255, 255, 0.3);
+  border-color: rgba(1, 7, 39, 0.4);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .cta-wrapper {
+    padding: 36px 0;
+  }
+
+  .cta-glass-pill {
+    padding: 50px 40px;
+    border-radius: 40px;
+  }
+
+  .cta-heading {
+    font-size: 36px;
+  }
+
+  .cta-subheading {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-wrapper {
+    padding: 32px 0;
+  }
+
+  .cta-glass-pill {
+    padding: 40px 30px;
+    border-radius: 30px;
+    margin: 0 16px;
+  }
+
+  .cta-content {
+    gap: 20px;
+  }
+
+  .cta-heading {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .cta-subheading {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .cta-button {
+    padding: 14px 40px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 300px;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-glass-pill {
+    padding: 36px 24px;
+  }
+
+  .cta-heading {
+    font-size: 24px;
+  }
+
+  .cta-subheading {
+    font-size: 15px;
+  }
+
+  .cta-button {
+    padding: 14px 36px;
+    min-height: 44px;
+  }
+}

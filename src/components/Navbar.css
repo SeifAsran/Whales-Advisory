@@ -1,0 +1,202 @@
+/* Dynamic Navbar - Logo Transition on Scroll */
+.dynamic-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 24px 0;
+  background: transparent;
+  z-index: 1000;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Initial State: Logo centered above links */
+.navbar-logo-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-img {
+  width: 350px;
+  height: auto;
+  border-radius: 10px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+}
+
+.navbar-links-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: all 0.5s ease-in-out;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  position: relative;
+}
+
+.navbar-links li {
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.navbar-links li.active {
+  color: var(--accent-glow);
+  border-bottom: 3px solid var(--accent-glow);
+  padding-bottom: 5px;
+}
+
+.navbar-links li:hover {
+  color: var(--accent-glow);
+}
+
+/* Dropdown menu styles */
+.dropdown-trigger {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 10px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 12px 0;
+  min-width: 220px;
+  list-style: none;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.dropdown-menu li {
+  padding: 10px 24px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  border-bottom: none;
+  padding-bottom: 10px;
+}
+
+.dropdown-menu li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent-glow);
+}
+
+.dropdown-menu li:last-child {
+  border-bottom: none;
+}
+
+/* Scrolled State: Logo minimized and moved to left, navbar becomes solid bar */
+.dynamic-navbar.scrolled {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  background: rgba(1, 7, 39, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dynamic-navbar.scrolled .navbar-logo-wrapper {
+  justify-content: flex-start;
+  width: auto;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dynamic-navbar.scrolled .navbar-logo {
+  justify-content: flex-start;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dynamic-navbar.scrolled .logo-img {
+  width: 180px;
+  height: auto;
+  border-radius: 10px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  object-fit: contain;
+}
+
+.dynamic-navbar.scrolled .navbar-links-wrapper {
+  flex: 1;
+  justify-content: center;
+}
+
+.dynamic-navbar.scrolled .navbar-links li {
+  color: var(--text-primary);
+}
+
+.dynamic-navbar.scrolled .navbar-links li.active {
+  color: var(--accent-glow);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dynamic-navbar {
+    padding: 16px 0;
+    gap: 12px;
+  }
+
+  .dynamic-navbar.scrolled {
+    padding: 10px 20px;
+  }
+
+  .logo-img {
+    width: 250px;
+  }
+
+  .dynamic-navbar.scrolled .logo-img {
+    width: 140px;
+    height: auto;
+  }
+
+  .navbar-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar-links li {
+    font-size: 13px;
+  }
+}

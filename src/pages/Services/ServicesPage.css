@@ -1,0 +1,253 @@
+.services-page {
+  padding-top: 0; /* removed white space */
+  background: var(--bg-main);
+}
+
+/* Hero with full-bleed dynamic background */
+.services-hero {
+  position: relative;
+  padding: 170px 0 80px; /* more space below navbar */
+  min-height: 500px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  background: var(--bg-main); /* fallback */
+}
+
+.services-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background-color: transparent !important; /* ensure no color blocks the image */
+}
+
+.services-hero-overlay {
+  display: none; /* removed overlay completely - no color filter on photos */
+}
+
+.services-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.services-hero-title {
+  font-size: clamp(36px, 5vw, 52px);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.services-hero-subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 620px;
+  color: var(--text-secondary);
+  opacity: 0.9;
+}
+
+/* Practice area layout */
+.practice-section {
+  background: var(--bg-main);
+  padding: 40px 0 80px;
+  color: var(--text-secondary);
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+.practice-image-pane {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4), 0 30px 80px rgba(0, 0, 0, 0.6);
+  min-height: 450px;
+  max-height: 500px;
+}
+
+.practice-image {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  max-height: 500px;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+}
+
+.practice-content {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 32px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.practice-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-border);
+}
+
+.practice-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.practice-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.practice-pillar-chip {
+  border-radius: 999px;
+  border: 1px solid rgba(246, 246, 246, 0.18);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.practice-pillar-chip.active {
+  background: var(--text-secondary);
+  color: #000000;
+  border-color: var(--text-secondary);
+  transform: translateY(-1px);
+}
+
+.practice-subservices {
+  margin-top: 8px;
+  border-radius: 12px;
+  background: var(--bg-main);
+  padding: 8px 0;
+}
+
+.subservice-item {
+  width: 100%;
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.subservice-item:last-child {
+  border-bottom: none;
+}
+
+.subservice-item.active {
+  background: var(--accent-border);
+  color: #000000;
+}
+
+.subservice-label {
+  flex: 1;
+}
+
+.subservice-arrow {
+  margin-left: 12px;
+}
+
+/* Expanded detail "glass pill" */
+.practice-detail-pill {
+  margin-top: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(246, 246, 246, 0.95)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.practice-detail-text {
+  color: #000000;
+}
+
+.practice-detail-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 8px;
+}
+
+.practice-detail-body {
+  font-size: 16px;
+  line-height: 1.8; /* comfortable reading */
+  color: #333333;
+  margin: 0 0 10px;
+}
+
+.practice-detail-list {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: #333333;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.practice-detail-list li + li {
+  margin-top: 4px;
+}
+
+
+@media (max-width: 991px) {
+  .services-hero {
+    min-height: 300px;
+    padding: 60px 0 40px;
+  }
+
+  .practice-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .practice-image-pane {
+    min-height: 320px;
+    max-height: 380px;
+  }
+
+  .practice-image {
+    min-height: 320px;
+    max-height: 380px;
+  }
+
+  .practice-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .practice-detail-media {
+    order: -1; /* image above text on mobile */
+  }
+}

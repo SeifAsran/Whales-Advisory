@@ -1,0 +1,133 @@
+.about-section-wrapper {
+  position: relative;
+  margin-top: -6vw; /* pull up over hero a little more */
+  padding-bottom: 80px;
+  z-index: 10;
+  direction: ltr;
+}
+
+.about-section-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 24px 60px rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.about-left {
+  background-color: var(--bg-main);
+  padding: 60px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-eyebrow {
+  color: var(--accent-glow);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.about-heading {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.about-body {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.about-body-muted {
+  color: var(--text-secondary);
+  opacity: 0.9;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.about-cta-btn {
+  align-self: flex-start;
+  background-color: var(--accent-glow);
+  color: #000000;
+  border: none;
+  padding: 14px 34px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.about-cta-btn:hover {
+  background-color: var(--accent-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+.about-cta-arrow {
+  font-size: 16px;
+}
+
+.about-subtitle {
+  margin-top: 24px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.about-right {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0; /* keep image square; card provides the curvature */
+}
+
+@media (max-width: 991px) {
+  .about-section-wrapper {
+    margin-top: -80px;
+    padding: 0 16px 60px;
+  }
+
+  .about-section-card {
+    grid-template-columns: 1fr;
+  }
+
+  .about-left {
+    padding: 40px 24px;
+  }
+
+  .about-heading {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-section-wrapper {
+    margin-top: -600px;
+  }
+}

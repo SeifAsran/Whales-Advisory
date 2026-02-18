@@ -1,0 +1,134 @@
+.what-we-do {
+  background-color: var(--color-primary-dark); /* Deep Navy */
+  padding: 120px 0;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  direction: ltr;
+}
+
+/* Left Side Image Decoration */
+.decorative-gradient-box {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 80%;
+  height: 60%;
+  background: linear-gradient(90deg, var(--color-primary-medium) 0%, var(--color-accent-light) 100%);
+  z-index: 1;
+}
+
+.main-image-wrapper {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0 0 20px;
+}
+
+.main-work-img {
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Right Side Typography */
+.experience-tag {
+  color: var(--color-accent-light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.main-heading {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+/* Tech Tabs/Selectors */
+.tech-selector-grid {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.tech-icon-box {
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.tech-icon-box:hover,
+.tech-icon-box.active {
+  border-color: #40BFFF;
+  background: rgba(64, 191, 255, 0.05);
+}
+
+.tech-icon-small {
+  font-size: 24px;
+  opacity: 0.6;
+}
+
+.tech-icon-box.active .tech-icon-small {
+  opacity: 1;
+}
+
+/* Tech Content Area */
+.tech-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.tech-description {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.learn-more-btn {
+  color: var(--color-accent-light);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.learn-more-btn:hover {
+  color: #ffffff;
+}
+
+/* Background Accents (Dots) */
+.particle-pattern-left {
+  position: absolute;
+  bottom: 50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.particle-pattern-right {
+  position: absolute;
+  top: 50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (max-width: 991px) {
+  .main-heading {
+    font-size: 36px;
+  }
+}
