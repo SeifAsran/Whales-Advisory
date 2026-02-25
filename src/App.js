@@ -26,6 +26,7 @@ function NavbarContent() {
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,6 +37,19 @@ function NavbarContent() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [isMenuOpen]);
+
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const closeMenu = () => setIsMenuOpen(false);
 
   const handlePillarClick = (pillarId) => {
     navigate('/services');
@@ -71,64 +85,129 @@ function NavbarContent() {
   };
 
   return (
-    <nav className={`dynamic-navbar ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-logo-wrapper">
-        <div className="navbar-logo">
-          <img src={logoImage} alt="Whales Advisory" className="logo-img" />
+    <>
+      <nav className={`dynamic-navbar ${isScrolled ? 'scrolled' : ''}`}>
+        <div className="navbar-logo-wrapper">
+          <div className="navbar-logo">
+            <img src={logoImage} alt="Whales Advisory" className="logo-img" />
+          </div>
+        </div>
+
+        <div className="navbar-links-wrapper">
+          <ul className="navbar-links">
+            <li 
+              className={location.pathname === '/' ? 'active' : ''}
+              onClick={handleHomeClick}
+            >
+              Home
+            </li>
+            <li 
+              className={`dropdown-trigger ${location.pathname === '/services' ? 'active' : ''}`}
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
+              onClick={() => navigate('/services')}
+            >
+              Our Practices
+              {dropdownOpen && (
+                <ul className="dropdown-menu" onClick={(e) => e.stopPropagation()}>
+                  <li onClick={() => handlePillarClick('corporate')}>
+                    Corporate Advisory
+                  </li>
+                  <li onClick={() => handlePillarClick('digital')}>
+                    Digital Platform
+                  </li>
+                  <li onClick={() => handlePillarClick('international')}>
+                    International and Regional Firms
+                  </li>
+                </ul>
+              )}
+            </li>
+            <li 
+              className={location.pathname === '/about' ? 'active' : ''}
+              onClick={handleAboutClick}
+            >
+              About Us
+            </li>
+            <li 
+              className={location.pathname === '/publications' ? 'active' : ''}
+              onClick={handlePublicationsClick}
+            >
+              Publications
+            </li>
+            <li 
+              className={location.pathname === '/news' ? 'active' : ''}
+              onClick={handleNewsClick}
+            >
+              News
+            </li>
+            <li onClick={handleContactClick}>Contact Us</li>
+          </ul>
+        </div>
+
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+          onClick={toggleMenu}
+        >
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
+        </button>
+      </nav>
+
+      <div className={`mobile-menu-drawer ${isMenuOpen ? 'open' : ''}`}>
+        <div className="mobile-menu-inner">
+          <header className="mobile-menu-header">
+            <img src={logoImage} alt="Whales Advisory" className="mobile-menu-logo" />
+            <button
+              type="button"
+              className="mobile-menu-close"
+              aria-label="Close navigation menu"
+              onClick={closeMenu}
+            >
+              <span />
+              <span />
+            </button>
+          </header>
+          <nav className="mobile-menu-nav">
+            <ul className="mobile-menu-links">
+              <li
+                className={location.pathname === '/' ? 'active' : ''}
+                onClick={() => { closeMenu(); handleHomeClick(); }}
+              >
+                Home
+              </li>
+              <li
+                className={location.pathname === '/services' ? 'active' : ''}
+                onClick={() => { closeMenu(); navigate('/services'); }}
+              >
+                Our Practices
+              </li>
+              <li
+                className={location.pathname === '/about' ? 'active' : ''}
+                onClick={() => { closeMenu(); handleAboutClick(); }}
+              >
+                About Us
+              </li>
+              <li
+                className={location.pathname === '/publications' ? 'active' : ''}
+                onClick={() => { closeMenu(); handlePublicationsClick(); }}
+              >
+                Publications
+              </li>
+              <li
+                className={location.pathname === '/news' ? 'active' : ''}
+                onClick={() => { closeMenu(); handleNewsClick(); }}
+              >
+                News
+              </li>
+              <li onClick={() => { closeMenu(); handleContactClick(); }}>Contact Us</li>
+            </ul>
+          </nav>
         </div>
       </div>
-
-      <div className="navbar-links-wrapper">
-        <ul className="navbar-links">
-          <li 
-            className={location.pathname === '/' ? 'active' : ''}
-            onClick={handleHomeClick}
-          >
-            Home
-          </li>
-          <li 
-            className={`dropdown-trigger ${location.pathname === '/services' ? 'active' : ''}`}
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
-            onClick={() => navigate('/services')}
-          >
-            Our Practices
-            {dropdownOpen && (
-              <ul className="dropdown-menu" onClick={(e) => e.stopPropagation()}>
-                <li onClick={() => handlePillarClick('corporate')}>
-                  Corporate Advisory
-                </li>
-                <li onClick={() => handlePillarClick('digital')}>
-                  Digital Platform
-                </li>
-                <li onClick={() => handlePillarClick('international')}>
-                  International and Regional Firms
-                </li>
-              </ul>
-            )}
-          </li>
-          <li 
-            className={location.pathname === '/about' ? 'active' : ''}
-            onClick={handleAboutClick}
-          >
-            About Us
-          </li>
-          <li 
-            className={location.pathname === '/publications' ? 'active' : ''}
-            onClick={handlePublicationsClick}
-          >
-            Publications
-          </li>
-          <li 
-            className={location.pathname === '/news' ? 'active' : ''}
-            onClick={handleNewsClick}
-          >
-            News
-          </li>
-          <li onClick={handleContactClick}>Contact Us</li>
-        </ul>
-      </div>
-    </nav>
+    </>
   );
 }
 

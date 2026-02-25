@@ -207,3 +207,11 @@
     font-size: 14px;
   }
 }
+
+/* Mobile-first refinements (≤ 768px only, no desktop impact) */
+@media (max-width: 768px) {
+  /* Make the primary CTA slightly lighter-weight on small screens */
+  .contact-submit-btn {
+    padding: 10px 20px;
+  }
+}

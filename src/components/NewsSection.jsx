@@ -1,12 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './NewsSection.css';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const CARDS_PER_PAGE = 3;
-// Dummy images - can be easily replaced with .webp files later
 const getNewsImage = (n) => `https://picsum.photos/seed/legal${n}/800/600`;
 
+const FALLBACK_IMAGE = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"%3E%3Crect fill="%23010727" width="800" height="600"/%3E%3Ctext fill="%23fff" font-family="sans-serif" font-size="18" x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle"%3EImage%3C/text%3E%3C/svg%3E';
+
 const NewsSection = () => {
+  const [cardsPerPage, setCardsPerPage] = useState(
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches ? 2 : 3
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const handleChange = (e) => setCardsPerPage(e.matches ? 2 : 3);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
   const newsItems = [
     { id: 1, title: 'New Regulatory Framework for Digital Assets', date: '15 Jan 2026', category: 'REGULATION', image: getNewsImage(1) },
     { id: 2, title: 'Whales Advisory Expands Corporate Practice', date: '8 Jan 2026', category: 'FIRM NEWS', image: getNewsImage(2) },
@@ -19,9 +30,15 @@ const NewsSection = () => {
     { id: 9, title: 'Employment Law Updates for 2026', date: '24 Nov 2025', category: 'EMPLOYMENT', image: getNewsImage(9) },
   ];
 
-  const totalPages = Math.ceil(newsItems.length / CARDS_PER_PAGE);
+  const totalPages = Math.ceil(newsItems.length / cardsPerPage);
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+
+  useEffect(() => {
+    if (pageIndex >= totalPages && totalPages > 0) {
+      setPageIndex(totalPages - 1);
+    }
+  }, [totalPages, cardsPerPage]);
 
   const handleDotClick = (index) => {
     if (index === pageIndex) return;
@@ -30,8 +47,8 @@ const NewsSection = () => {
   };
 
   const visibleCards = newsItems.slice(
-    pageIndex * CARDS_PER_PAGE,
-    pageIndex * CARDS_PER_PAGE + CARDS_PER_PAGE
+    pageIndex * cardsPerPage,
+    pageIndex * cardsPerPage + cardsPerPage
   );
 
   const slideVariants = {
@@ -58,7 +75,7 @@ const NewsSection = () => {
           </p>
         </div>
 
-        {/* News Slider - 3 cards per page, 9 cards total, swipe via dots */}
+        {/* News Slider - 2 cards per page on mobile (5 pages), 3 on desktop, swipe via dots */}
         <div className="news-slider-container">
           <div className="news-slider-track">
             <AnimatePresence mode="wait" custom={direction}>
@@ -75,7 +92,15 @@ const NewsSection = () => {
                 {visibleCards.map((item) => (
                   <article key={item.id} className="news-card">
                     <div className="news-image-container">
-                      <img src={item.image} alt={item.title} className="news-img" />
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="news-img"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = FALLBACK_IMAGE;
+                        }}
+                      />
                     </div>
                     <div className="news-info-box">
                       <div className="info-text">
@@ -92,7 +117,7 @@ const NewsSection = () => {
           </div>
         </div>
 
-        {/* Pagination Dots - one per page (3 dots for 9 cards) */}
+        {/* Pagination Dots - 5 pages on mobile (2 cards/page), 3 on desktop (3 cards/page) */}
         <div className="news-dots">
           {Array.from({ length: totalPages }).map((_, index) => (
             <button

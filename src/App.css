@@ -157,3 +157,283 @@ button:hover,
   color: #000000;
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
 }
+
+/* ============================================
+   Mobile-only overrides (≤ 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  /* Hero Section (mobile only): tighter banner & more editorial, left-aligned type */
+  .hero-wrapper {
+    height: auto;
+    max-height: 500px;
+    min-height: auto;
+    background-attachment: scroll;
+  }
+
+  .hero-content {
+    min-height: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-content .container {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 80px;
+    text-align: left;
+  }
+
+  .subtitle,
+  .main-title,
+  .description {
+    text-align: left;
+  }
+
+  .main-title {
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: normal;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .description {
+    font-size: 14px;
+    width: 95%;
+    margin-top: 10px;
+  }
+
+  /* About Us hero: reduce image dominance */
+  .about-page-wrapper .page-hero {
+    min-height: 220px;
+    padding: 100px 0 48px;
+  }
+
+  /* Services / practice areas: enforce single-column stack */
+  .services-section .row {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .services-section .col-md-4 {
+    width: 100%;
+  }
+
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-image-pane {
+    margin-bottom: 24px;
+  }
+
+  /* Subtler primary CTAs on mobile */
+  .about-cta-btn,
+  .contact-submit-btn {
+    padding: 10px 20px;
+  }
+
+  /* Scale down key icons ~30% on mobile */
+  .mobile-menu-toggle {
+    transform: scale(0.7);
+  }
+
+  .mobile-social-link svg,
+  .contact-sidebar-icon svg {
+    transform: scale(0.7);
+  }
+}
+/* ============================================================
+   STRICT MOBILE-ONLY HERO OVERRIDES (≤ 768px)
+   ============================================================ */
+   @media screen and (max-width: 768px) {
+  
+    /* 1. Force Left Alignment and White Text for Hero ONLY; fluid height for wrapping */
+    .hero-wrapper {
+      height: auto !important;
+    }
+    .hero-content {
+      height: auto !important;
+    }
+    .hero-content,
+    .hero-content .container {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      text-align: left !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      padding-top: 80px !important;
+    }
+    .hero-content .container {
+      height: auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* 2. Hero Typography – fluid clamp so words like CONFIDENCE stay on one line; no mid-word breaks */
+    .hero-wrapper .main-title {
+      font-size: clamp(28px, 10vw, 42px) !important;
+      color: #FFFFFF !important;
+      line-height: 1.1 !important;
+      margin: 10px 0 !important;
+      text-align: left !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      hyphens: none !important;
+      white-space: normal !important;
+      width: 100% !important;
+      display: block !important;
+    }
+
+    .hero-wrapper .subtitle {
+      font-size: 15px !important;
+      color: #FFFFFF !important;
+      text-align: left !important;
+    }
+
+    /* 3. Hero description – wrap naturally, avoid screen edges */
+    .hero-wrapper .description {
+      font-size: 17px !important;
+      color: #F6F6F6 !important;
+      text-align: left !important;
+      white-space: normal !important;
+      width: 100% !important;
+      max-width: 90% !important;
+    }
+  
+    /* 4. Ensure Menu Icon is Visible */
+    .navbar-toggler, .menu-icon, .mobile-menu-toggle {
+      display: block !important;
+      color: #FFFFFF !important;
+      z-index: 9999 !important;
+      visibility: visible !important;
+    }
+
+    /* 5. Why Choose Us – margin-top to clear pillars; position relative for stacking */
+    .features-wrapper {
+      margin-top: 50px !important;
+      position: relative !important;
+    }
+    .features-wrapper .row.g-4 {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 20px !important;
+    }
+    .features-wrapper .col-md-3 {
+      max-width: none !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    .features-wrapper .feature-card {
+      padding: 24px 18px !important;
+      min-height: 160px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .features-wrapper .card-title {
+      font-size: 16px !important;
+      margin-bottom: 10px !important;
+    }
+    .features-wrapper .card-text {
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+      margin-bottom: 0 !important;
+    }
+    .features-wrapper .card-icon-legal,
+    .features-wrapper .feature-card .card-icon-legal {
+      margin-bottom: 10px !important;
+    }
+    .features-wrapper .feature-card svg {
+      width: 28px !important;
+      height: 28px !important;
+    }
+
+    /* 6. Three Pillars – single row, no wrap, space-around; clear padding so no overlap with Why Choose Us */
+    .practice-pillars {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      justify-content: space-around !important;
+      overflow-x: auto !important;
+      gap: 8px !important;
+      padding-bottom: 80px !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .practice-pillar-chip {
+      font-size: 11px !important;
+      padding: 8px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    /* 7. Services Section – 1-column, ~15% larger cards, margin between stacked cards */
+    .services-section .row {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+    }
+    .services-section .col-md-4 {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      margin-bottom: 20px !important;
+    }
+    .services-section .service-card {
+      padding: 28px 24px !important;
+    }
+    .services-section .service-icon-wrapper {
+      min-width: 50px !important;
+      margin-bottom: 14px !important;
+    }
+    .services-section .service-card-icon,
+    .services-section .service-card svg {
+      width: 42px !important;
+      height: 42px !important;
+    }
+    .services-section .service-item-title {
+      font-size: 20px !important;
+      margin-bottom: 10px !important;
+    }
+    .services-section .service-item-desc {
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+    }
+
+    /* 8. News Section – 2 columns, 5 pages; fixed 180px image height; force visibility */
+    .news-section .news-cards-row {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 16px !important;
+    }
+    .news-section .news-image-container {
+      display: block !important;
+      min-height: 180px !important;
+      height: 180px !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      position: relative !important;
+      background-image: url('./Assets/Image/News.webp') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      background-color: rgba(1, 7, 39, 0.12) !important;
+    }
+    .news-section .news-img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 180px !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      visibility: visible !important;
+    }
+  }
+  /* ============================================================
+     END OF MOBILE OVERRIDES
+     ============================================================ */

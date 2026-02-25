@@ -1,6 +1,6 @@
 .about-section-wrapper {
   position: relative;
-  margin-top: -6vw; /* pull up over hero a little more */
+  margin-top: -6vw; /* pull up over hero on desktop */
   padding-bottom: 80px;
   z-index: 10;
   direction: ltr;
@@ -109,25 +109,51 @@
 
 @media (max-width: 991px) {
   .about-section-wrapper {
-    margin-top: -80px;
-    padding: 0 16px 60px;
+    margin-top: 40px; /* push card clearly below hero content */
+    padding: 0 15px 60px;
   }
 
   .about-section-card {
     grid-template-columns: 1fr;
+    width: 90%;
+    margin: 0 auto;
   }
 
   .about-left {
-    padding: 40px 24px;
+    padding: 32px 20px;
   }
 
   .about-heading {
-    font-size: 30px;
+    font-size: 20px;
+  }
+
+  .about-body {
+    font-size: 13px;
+  }
+
+  .about-cta-btn {
+    align-self: center;
+    width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section-wrapper {
+    margin-top: 86px;
+  }
+
+  .about-left {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .about-cta-btn {
+    align-self: flex-start;
   }
 }
 
 @media (max-width: 576px) {
   .about-section-wrapper {
-    margin-top: -600px;
+    margin-top: 48px;
   }
 }
